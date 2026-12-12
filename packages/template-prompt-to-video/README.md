@@ -60,6 +60,17 @@ Set `OPENROUTER_API_KEY` instead of the two keys above to run the story, images 
 OPENROUTER_API_KEY=
 ```
 
+**Use an OpenAI-compatible gateway (optional)**
+
+Set `OPENAI_BASE_URL` to send the story and image requests to any OpenAI-compatible gateway, such as a local [OmniRoute](https://github.com/cheaper-inference/OmniRoute) server. Use the gateway's API key as `OPENAI_API_KEY`, and override the model names if the gateway uses different ones. The voiceover still uses `ELEVENLABS_API_KEY`.
+
+```
+OPENAI_BASE_URL=http://localhost:20128/v1
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4.1
+OPENAI_IMAGE_MODEL=dall-e-3
+```
+
 **Select voice**
 
 In [`generateVoice()`](cli/service.ts) replace the voice id from ElevenLabs with the one you like. You can use their API for this. Alternatively, you can open any voice on their website and extract the Voice ID from the url (id comes after `voiceId=`).

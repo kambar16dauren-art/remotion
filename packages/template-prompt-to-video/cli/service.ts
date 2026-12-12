@@ -12,8 +12,11 @@ export const setApiKey = (key: string, openRouter: boolean) => {
   useOpenRouter = openRouter;
 };
 
+// OPENAI_BASE_URL points requests at any OpenAI-compatible gateway, e.g. a local OmniRoute server
 const getBaseUrl = () =>
-  useOpenRouter ? "https://openrouter.ai/api/v1" : "https://api.openai.com/v1";
+  useOpenRouter
+    ? "https://openrouter.ai/api/v1"
+    : process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
 
 export const openaiStructuredCompletion = async <T>(
   prompt: string,
@@ -28,7 +31,9 @@ export const openaiStructuredCompletion = async <T>(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: useOpenRouter ? "openai/gpt-4.1" : "gpt-4.1",
+      model: useOpenRouter
+        ? "openai/gpt-4.1"
+        : process.env.OPENAI_MODEL || "gpt-4.1",
       messages: [{ role: "user", content: prompt }],
       response_format: {
         type: "json_schema",
@@ -96,7 +101,7 @@ export const generateAiImage = async ({
               response_format: "b64_json",
             }
           : {
-              model: "dall-e-3",
+              model: process.env.OPENAI_IMAGE_MODEL || "dall-e-3",
               prompt,
               size: `${IMAGE_WIDTH}x${IMAGE_HEIGHT}`,
               response_format: "b64_json",
