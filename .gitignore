@@ -55,3 +55,6 @@ packages/example-videos/videos/music.mp3
 packages/example-videos/videos/iphone-hevc.mov
 packages/example-videos/videos/stretched-vp8.webm
 packages/example-videos/videos/edts.mp4
+
+# graphify knowledge graph (rebuild with `graphify update .`)
+graphify-out/
